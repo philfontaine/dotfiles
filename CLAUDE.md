@@ -102,7 +102,6 @@ A tool is only wired up once `dot_claude/settings.json` points a hook or the `st
 - `scripts/build-claude-tools.ps1`
 - `scripts/update-sourcegit.ps1`
 - `scripts/make-link.ps1`
-- `scripts/release.ps1`
 
 ### Chezmoi
 
