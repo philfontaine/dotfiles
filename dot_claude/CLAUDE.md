@@ -69,6 +69,10 @@ Assume that other agents or myself might be using the same working tree for unre
 - **Always build with the Shadow Build strategy**, so a build never fights the app I have running. It is
   automatic, but read the **`dotnet-shadow-build`** skill before working around any build output path or
   file-lock error (`MSB3027`/`MSB3021`).
+- To filter build output, use `grep -E ': (error|warning) [A-Z]+[0-9]+' | sort -u`, never a pattern built
+  from file or member names: MSBuild prints the file path before the word `warning`, so a pattern like
+  `warn.*MyFile` silently drops the warnings in `MyFile`. Fix the warnings in files you edited, unless they
+  come from a deliberate temporary change; leave the others alone.
 - **Don't launch an app I'm running** to check your work — build and test, then ask me to run it, since I
   do the visual testing. This is a default, not a rule: in a prototype, benchmark or scratch console
   project, run it yourself.
