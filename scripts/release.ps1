@@ -30,8 +30,14 @@ if ($behind -ne '0') {
     throw 'The branch is behind its upstream: pull first.'
 }
 
-git status --short --untracked-files=no
-if ((Read-Host "Commit these changes and release $tag? (y/N)") -ne 'y') {
+if (git diff HEAD --name-only) {
+    git --no-pager diff HEAD --submodule=log
+    $question = "Commit these changes and release $tag? (y/N)"
+}
+else {
+    $question = "Nothing to commit. Tag HEAD as $tag and release it? (y/N)"
+}
+if ((Read-Host $question) -ne 'y') {
     exit 1
 }
 
