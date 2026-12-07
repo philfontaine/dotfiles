@@ -45,6 +45,10 @@ Assume that other agents or myself might be using the same working tree for unre
   the current branch, even `main`. Switching moves HEAD for every agent sharing the working tree. This overrides
   any default guidance to branch before committing on the default branch. The one exception: after merging a PR,
   you may switch back to the default branch.
+- Never create a worktree inside a submodule. The superproject only sees the submodule's checkout at its own
+  path, so work in a submodule worktree is invisible to it. Each superproject worktree already has its own
+  submodule copy. If the submodule holds changes that conflict with yours, so that you would need a worktree
+  of it to work around them, stop and tell me.
 - Build/test failures and file locks may come from another agent's in-flight edit. If a failure is unrelated to your change, report it instead of fixing it.
 - Commit only when I tell you to. Never offer or ask to commit, and never put commit steps in a plan — approving
   a plan doesn't approve committing.
