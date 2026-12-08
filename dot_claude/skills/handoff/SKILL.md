@@ -1,15 +1,15 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up. Use whenever the user asks to create, write or make a handoff.
+description: Write a handoff prompt for another agent to pick up the current work. Use whenever the user asks to create, write or make a handoff.
 argument-hint: "What will the next session be used for?"
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace.
+Write a handoff prompt so another highly capable, trusted agent can continue the work from this conversation.
+Publish it as an artifact and give the user its link.
 
-Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
+Write it as a brief to a peer: the goal, where the work stands, the decisions made and why, and what is left. Don't
+be overly defensive. Trust the agent to read the code, make judgment calls and find its way, so leave out
+step-by-step instructions, guardrails and warnings against obvious mistakes.
 
-Do not duplicate content already captured in other artifacts (PRDs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
-
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
-
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+If the user passed arguments, treat them as a description of what the next session will focus on and tailor the
+prompt accordingly.
