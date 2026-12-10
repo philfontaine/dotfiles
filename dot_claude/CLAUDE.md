@@ -35,6 +35,15 @@
   classes, functions, variables. Derive them from the concept's name and move on. When new code introduces
   a new concept, ask about the concept's name, not the code's.
 
+## Design
+
+- When a change fights the current design (it needs a special case, a flag threaded through several layers,
+  a duplicated code path, a cast, or reaching into another component's internals), the design is what's
+  wrong. Stop and propose the refactor that would make the change fit naturally, and wait for my go-ahead
+  before doing either. Don't ship the workaround with the refactor mentioned as a follow-up.
+- Code I can't change (third-party libraries, generated code, another team's API) is the exception: work
+  around it there, keep the workaround in one place, and tell me.
+
 ## Working Habits
 
 Assume that other agents or myself might be using the same working tree for unrelated features:
