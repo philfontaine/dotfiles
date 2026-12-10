@@ -41,6 +41,39 @@ public required Person Person { get; set; }
 public Person? Person { get; set; }
 ```
 
+## Exceptions vs. returned failures
+
+Pick by whether the failure is expected:
+
+- **Expected failures** happen during normal operation, and the caller has something useful to do about them:
+  invalid input, a record not found, a name already taken, a business rule refused. Return them as values: a
+  `TryXxx` method (see TryGet pattern), a nullable return, or a result type. Don't throw and catch an exception to
+  signal them. That turns exceptions into control flow and hides the outcome from the method signature.
+- **Exceptional failures** don't happen when the system works as intended: a bug or broken invariant, out of memory,
+  a database that's down, a file the app itself wrote that turns out to be corrupt. Throw. Don't model them in a
+  result type: every caller would have to handle a case it can do nothing about but pass along.
+
+To tell them apart, ask whether a caller would reasonably branch on the outcome. If the only sensible reaction is to
+abort the operation and log, it's exceptional. The same failure can land on either side: a missing file the user
+picked is expected, while a missing file shipped with the app is exceptional. When a library throws for what is an
+expected failure in your context (e.g. a unique-constraint violation), catch it at the lowest level and return it as
+a value from there.
+
+```csharp
+// Bad — "not found" is expected, but the caller has to catch an exception to handle it
+try { var person = GetPerson(id); /* ... */ }
+catch (PersonNotFoundException) { return NotFound(); }
+
+// Good
+if (!TryGetPerson(id, out var person)) return NotFound();
+
+// Bad — DatabaseUnreachable and UnexpectedNull are not outcomes any caller can act on
+public enum SaveError { InvalidName, NameTaken, DatabaseUnreachable, UnexpectedNull }
+
+// Good — only the expected failures are returned; the rest throw
+public enum SaveError { InvalidName, NameTaken }
+```
+
 ## TryGet pattern
 
 For a `TryGet`-style method with a reference type `out` parameter, declare the parameter as nullable and annotate it with `[NotNullWhen(true)]` so the compiler understands the parameter is guaranteed non-null when the method returns `true`.
