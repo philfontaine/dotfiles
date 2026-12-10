@@ -135,3 +135,20 @@ int position = -1;
 // Good
 int? position = null;
 ```
+
+## String literals
+
+Don't split a string literal into pieces joined with `+` to fit the line length. Keep it on one line, even when the
+line runs past the limit; if it's much too long, shorten the text first. For text that genuinely spans several lines,
+use a raw string literal (`"""`).
+
+```csharp
+// Bad
+logger.LogError("Refused a release key to machine {SerialNumber}: it is bound to " +
+                "{BoundMachineKey}. Clear it in RTW Hub to bind the new one.", serialNumber, boundMachineKey);
+
+// Good
+logger.LogError(
+    "Refused a release key to machine {SerialNumber}: it is bound to {BoundMachineKey}. Clear it in RTW Hub to bind the new one.",
+    serialNumber, boundMachineKey);
+```
