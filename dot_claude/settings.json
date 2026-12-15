@@ -89,6 +89,15 @@
     }
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "awaySummaryEnabled": false,
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
@@ -98,16 +107,12 @@
   },
   "theme": "dark",
   "editorMode": "vim",
+  "switchModelsOnFlag": false,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
     "soft_deny": [
       "$defaults",
       "Don't run git commit, git push, or other commands that write to git history (e.g. git cherry-pick, git merge, git rebase, git am) without explicit user approval for each operation. This overrides the Git Push to Working Branch allow rule."
     ]
-  },
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
   }
 }
