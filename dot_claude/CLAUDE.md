@@ -58,6 +58,14 @@
 - Don't automatically commit on main, only when asked.
 - Never push automatically, only when asked.
 
+## Superpowers
+
+- Run plan execution in its own worktree, without asking.
+- Decide whether code needs a test with the `test` skill, not test-driven-development: skip tests for code that
+  reading proves. When code does need one, write the test first and watch it fail before writing the code.
+- During plan execution, don't stop for the design and naming decisions the sections above say to ask me about:
+  make the call, record it as a ledger ruling, and keep going. When done, list those calls for me to review.
+
 ## Memory
 
 - Never save to memory on your own initiative. When something seems worth remembering, ask me first and
