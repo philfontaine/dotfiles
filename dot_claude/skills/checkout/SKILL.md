@@ -2,7 +2,6 @@
 name: checkout
 description: Check out a PR or a branch, bring it up to date with its remote and sync submodules
 argument-hint: "PR number, PR URL or branch name"
-allowed-tools: Bash(git status:*), Bash(git fetch:*), Bash(git switch:*), Bash(git merge --ff-only:*), Bash(git submodule:*), Bash(git log:*), Bash(git rev-parse:*), Bash(gh pr checkout:*), Bash(gh pr view:*)
 disable-model-invocation: true
 ---
 

@@ -2,7 +2,6 @@
 name: release
 description: Release the current repo - bump the version, update the changelog, commit, push, then tag the version and push the tag
 argument-hint: "[major | minor | patch | <version>]"
-allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git describe:*), Bash(git tag:*), Bash(git fetch:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git symbolic-ref:*), Bash(git rev-parse:*), Bash(gh run list:*), Bash(gh run watch:*), Bash(gh run view:*), Bash(gh release view:*)
 disable-model-invocation: true
 ---
 
