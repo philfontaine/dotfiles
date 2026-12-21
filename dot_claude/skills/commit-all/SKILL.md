@@ -4,8 +4,8 @@ description: Commit all changes
 disable-model-invocation: true
 ---
 
-- Commit all changes in the working tree.
-- Commit on the current branch, even `main`. Never create or switch branches.
-- If the current branch's name has nothing to do with the work being committed, it is likely a mistake: say so, name
-  the branch, and ask for confirmation before committing. A generic branch such as `main` or `develop` never counts.
-- Use multiple atomic commits if changes seem unrelated.
+I'm using this skill when I want you to commit all the pending changes that might have been done by other sessions. I'm typically calling this on a "main" type of branch, not a feature branch. Stop and tell me if this is called on a feature branch.
+
+- Commit all the changes.
+- Give me a short summary of what was commited.
+

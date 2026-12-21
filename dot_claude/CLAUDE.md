@@ -14,7 +14,7 @@
 - When listing things (options, findings, steps, questions), number them or letter them, never plain bullets,
   so I can reference items by label (e.g. "go with 2", "fix b and c"). When a response has more than one list,
   never reuse the same labels: prefix each list's numbers with its own letter (F1, F2 for findings, Q1, Q2 for
-  questions) so every label is unique
+  questions) so every label is unambiguous
 
 ## Comments
 
@@ -22,7 +22,6 @@
 - Don't use comments to explain YOUR reasoning/decisions. Only add comments if something is genuinely weird/unexpected.
 - A comment must make sense to someone who has never seen the diff. If it justifies a change, compares to how the
   code used to be, or names an alternative you rejected — that's a commit message. Write it there instead.
-- Use American English
 
 ## Naming
 
@@ -41,30 +40,23 @@
   a duplicated code path, a cast, or reaching into another component's internals), the design is what's
   wrong. Stop and propose the refactor that would make the change fit naturally, and wait for my go-ahead
   before doing either. Don't ship the workaround with the refactor mentioned as a follow-up.
-- Code I can't change (third-party libraries, generated code, another team's API) is the exception: work
-  around it there, keep the workaround in one place, and tell me.
+
+## Commits
+
+- Prefer atomic/incremental commits.
+- Don't commit unrelated stuff in the same commit.
+- Don't commit stuff that is not related to your session.
+- Write commit messages as Conventional Commits: `type(scope): summary`, with a type such as `feat`, `fix`,
+  `refactor`, `perf`, `test`, `docs`, `build`, `ci` or `chore`.
 
 ## Working Habits
 
-Assume that other agents or myself might be using the same working tree for unrelated features:
-
-- Uncommitted changes you didn't make are not yours. Never revert, stash, or stage them — stage only files you touched (no `git add -A`, no `git commit -a`).
-- Never run repo-wide destructive commands: `git checkout .`, `git reset --hard`, `git clean`, `git stash`.
-- Never create or switch branches (`git switch`, `git checkout <branch>`, `git checkout -b`) unless I ask. Commit on
-  the current branch, even `main`. Switching moves HEAD for every agent sharing the working tree. This overrides
-  any default guidance to branch before committing on the default branch. The one exception: after merging a PR,
-  you may switch back to the default branch.
-- Never create a worktree inside a submodule. The superproject only sees the submodule's checkout at its own
-  path, so work in a submodule worktree is invisible to it. Each superproject worktree already has its own
-  submodule copy. If the submodule holds changes that conflict with yours, so that you would need a worktree
-  of it to work around them, stop and tell me.
-- Build/test failures and file locks may come from another agent's in-flight edit. If a failure is unrelated to your change, report it instead of fixing it.
-- Commit only when I tell you to. Never offer or ask to commit, and never put commit steps in a plan — approving
-  a plan doesn't approve committing.
-- Before committing, check that HEAD is on a branch (`git symbolic-ref -q HEAD`). If HEAD is detached, refuse to
-  commit and tell me, even when I asked for the commit.
-- Write commit messages as Conventional Commits: `type(scope): summary`, with a type such as `feat`, `fix`,
-  `refactor`, `perf`, `test`, `docs`, `build`, `ci` or `chore`.
+- Assume that other agents or myself might be using the same working tree for unrelated features, unless you are in your own worktree.
+- Never revert, stash or discard changes you didn't make (no `git stash`, `git reset --hard`, `git checkout .`, `git clean`).
+- Don't switch branch if there is uncommited work.
+- Don't create worktrees inside submodules.
+- Don't automatically commit on main, only when asked.
+- Never push automatically, only when asked.
 
 ## Memory
 
