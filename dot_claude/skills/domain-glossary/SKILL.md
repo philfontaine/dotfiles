@@ -1,6 +1,6 @@
 ---
 name: domain-glossary
-description: Maintain a project's GLOSSARY.md of domain terminology, grouped by area. Use when the user asks to update the glossary, define a domain term, or resolve conflicting terminology.
+description: Maintain a project's GLOSSARY.md of domain terminology, grouped by area. Use when the user asks to update the glossary or define a domain term, and whenever a domain term is unclear or conflicting: used in two senses, named differently in the code and the conversation, or vague enough that you would have to guess what it means.
 argument-hint: "term to define, and a glossary path if not the repo root"
 ---
 
@@ -44,5 +44,7 @@ The repo root `GLOSSARY.md` is the default. A folder or module can also have its
 ## Challenging terminology
 
 When the user uses a term in a way that contradicts the definition in the glossary for *this* scope, call it out immediately rather than going along with it: "This glossary defines X as A, but you seem to mean B. Which is it?" A glossary nobody enforces is just a file.
+
+When a term is unclear or conflicting and the glossary doesn't settle it, ask the user what it means before going on, then offer to record the answer.
 
 When the clash is with a glossary from a different scope — a parent's, or a sibling module's — it is not a conflict. A module may use a term more narrowly than the project at large. Say which scope you're in, and record the local meaning in the local glossary.
