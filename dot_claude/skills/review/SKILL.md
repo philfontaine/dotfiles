@@ -82,8 +82,9 @@ Review the target as a feature, not as a set of changed lines. The question is w
 should have for the next year of changes, and what refactor would get it there. Bugs are covered by another pass.
 
 **Read beyond the diff.** Before judging, read the callers of the changed code, the sibling features that solve
-similar problems, and the project's `CONTEXT.md`, `GLOSSARY.md` and ADRs when they exist. Most design problems are
-only visible against the rest of the codebase. Don't build or run tests.
+similar problems, and the project's `CONTEXT.md`, `GLOSSARY.md`, `DOMAIN-FACTS.md` and ADRs when they exist. Most design
+problems are only visible against the rest of the codebase, and a design that contradicts a recorded fact is a finding.
+Don't build or run tests.
 
 Look for:
 
