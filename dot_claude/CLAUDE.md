@@ -60,6 +60,9 @@
 
 ## Superpowers
 
+- Save designs to `~/.superpowers/<repo>/specs/` and plans to `~/.superpowers/<repo>/plans/`, never inside the
+  repo, and never commit them. `<repo>` is the main checkout's folder name, even from a worktree. Refer to them
+  by absolute path, including where a plan names its spec.
 - Run plan execution in its own worktree, without asking.
 - Decide whether code needs a test with the `test` skill, not test-driven-development: skip tests for code that
   reading proves. When code does need one, write the test first and watch it fail before writing the code.

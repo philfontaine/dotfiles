@@ -41,6 +41,9 @@
       "CronDelete",
       "CronList"
     ],
+    "additionalDirectories": [
+      "C:\\Users\\pfontaine\\.superpowers"
+    ],
     "defaultMode": "auto"
   },
   "model": "opus[1m]",
