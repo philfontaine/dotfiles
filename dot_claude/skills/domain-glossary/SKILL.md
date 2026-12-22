@@ -1,6 +1,6 @@
 ---
 name: domain-glossary
-description: Maintain a project's GLOSSARY.md of domain terminology, grouped by area. Use when the user asks to update the glossary or define a domain term, and whenever a domain term is unclear or conflicting: used in two senses, named differently in the code and the conversation, or vague enough that you would have to guess what it means.
+description: Maintain a project's GLOSSARY.md of domain terminology, grouped by area. Use when the user asks to update the glossary or define a domain term, and whenever a domain term is unclear or conflicting, such as when it is used in two senses, named differently in the code and the conversation, or vague enough that you would have to guess what it means.
 argument-hint: "term to define, and a glossary path if not the repo root"
 ---
 
@@ -14,9 +14,15 @@ The repo root `GLOSSARY.md` is the default. A folder or module can also have its
 
 - **If the user gives a path, use it.** A directory means the `GLOSSARY.md` inside it; a file path is used as-is.
 - **Otherwise use the repo root.** Resolve it with `git rev-parse --show-toplevel`, not the current directory. Don't guess at a scoped glossary from the topic, and never create a new scoped file on your own initiative — the user names the path when they want one.
-- **Create only what's asked for.** If the target `GLOSSARY.md` doesn't exist, create it — but only when the user is actually asking for a term to be recorded, never as a side effect of other work, and never with empty groups scaffolded in. If the user names a directory that doesn't exist, stop and ask.
+- **Create only what's asked for.** If the target `GLOSSARY.md` doesn't exist, create it — but only when the user asks for a term to be recorded or accepts your offer to record one, never as a side effect of other work, and never with empty groups scaffolded in. If the user names a directory that doesn't exist, stop and ask.
 
 **Every glossary is self-contained.** Never make one defer to a parent — see *Stand on your own* in the format.
+
+## Looking up a term
+
+When a term is unclear, read the glossary closest to the code you're working on: the nearest `GLOSSARY.md` going up from its folder to the repo root. If it defines the term, use that meaning and carry on.
+
+If it doesn't settle the question, or there is no glossary, ask the user what the term means before going on, then offer to record the answer.
 
 ## Adding a term
 
@@ -28,7 +34,7 @@ The repo root `GLOSSARY.md` is the default. A folder or module can also have its
 
 3. **Choose the group it belongs to.** Groups are the `##` headings; terms are `###` headings underneath. Pick the group whose stated scope actually covers the term, not the one that's merely closest.
 
-4. **If no group fits, brainstorm one with the user.** Never invent a group silently — a badly drawn group shapes every term filed under it later. Propose two or three candidate names with their scopes via `AskUserQuestion`, and say which existing terms would move into each.
+4. **If no group fits, brainstorm one with the user.** `DOMAIN-FACTS.md` shares its group names with the glossary, so if it already has a group that fits, use that one instead. Never invent a group silently — a badly drawn group shapes every term filed under it later. Propose two or three candidate names with their scopes via `AskUserQuestion`, and say which existing terms would move into each.
 
 5. **Write the entry** as a `###` heading under that group, in the position where it reads best — related terms adjacent, not appended to the end by default.
 
@@ -38,13 +44,12 @@ The repo root `GLOSSARY.md` is the default. A folder or module can also have its
 
 - **Revise in place.** When a definition turns out to be wrong, fix it. Don't append a corrected duplicate.
 - **Push back before writing.** If the term is a general programming concept, a synonym of an entry already in this glossary, or an implementation detail dressed as domain language, say so instead of filing it.
+- **Send facts to `domain-facts`.** If the statement could stop being true without the word changing meaning, it's a fact about the domain, not part of the definition. "Stations typically have no keyboard" is a fact: a station that gets one is still a station.
 - **Renaming or moving a term touches three places.** The `###` heading, its line in `## Contents` (both text and anchor), and any other definition in the file that names it. Grep the repo for the old name before renaming, and tell the user what else references it.
 - **Leave the rest of the file alone.** Fix a stale definition you're touching; don't rewrite unrelated entries in the same edit.
 
 ## Challenging terminology
 
 When the user uses a term in a way that contradicts the definition in the glossary for *this* scope, call it out immediately rather than going along with it: "This glossary defines X as A, but you seem to mean B. Which is it?" A glossary nobody enforces is just a file.
-
-When a term is unclear or conflicting and the glossary doesn't settle it, ask the user what it means before going on, then offer to record the answer.
 
 When the clash is with a glossary from a different scope — a parent's, or a sibling module's — it is not a conflict. A module may use a term more narrowly than the project at large. Say which scope you're in, and record the local meaning in the local glossary.
